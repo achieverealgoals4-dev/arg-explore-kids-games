@@ -1290,7 +1290,7 @@ nextMathSkillRound = function() {
 
 
 <script>
-/* Final direct wiring for the three home Play Now buttons. */
+/* Robust direct wiring for all three home Play Now buttons. */
 (function () {
   function showSubject(subjectKey) {
     const home = document.getElementById('home');
@@ -1298,7 +1298,7 @@ nextMathSkillRound = function() {
     const math = document.getElementById('mathAdventure');
     const english = document.getElementById('englishAdventure');
     if (!home || !quiz || !math || !english) {
-      console.error('ARG navigation: required screen is missing.');
+      console.error('ARG navigation: a required screen is missing.', {home, quiz, math, english});
       return;
     }
     home.style.display = 'none';
@@ -1306,52 +1306,57 @@ nextMathSkillRound = function() {
     math.classList.remove('show');
     english.classList.remove('show');
 
-    if (subjectKey === 'math') {
-      math.classList.add('show');
-      document.getElementById('mathMenu').style.display = 'block';
-      document.getElementById('mathSkillRound').style.display = 'none';
-      document.getElementById('countRound').classList.remove('show');
-      subject = 'math';
-      renderMathMenu();
-      math.scrollIntoView({behavior:'smooth', block:'start'});
-      return;
+    try {
+      if (subjectKey === 'math') {
+        subject = 'math';
+        document.getElementById('mathMenu').style.display = 'block';
+        document.getElementById('mathSkillRound').style.display = 'none';
+        document.getElementById('countRound').classList.remove('show');
+        math.classList.add('show');
+        renderMathMenu();
+        math.scrollIntoView({behavior: 'smooth', block: 'start'});
+        return;
+      }
+      if (subjectKey === 'english') {
+        subject = 'english';
+        document.getElementById('englishMenu').style.display = 'block';
+        document.getElementById('engCountRound').classList.remove('show');
+        english.classList.add('show');
+        renderEnglishMenu();
+        english.scrollIntoView({behavior: 'smooth', block: 'start'});
+        return;
+      }
+      subject = 'evs';
+      const level = document.getElementById('level').value || 'easy';
+      round = [...banks.evs[level]];
+      idx = 0;
+      quiz.classList.add('show');
+      document.getElementById('gameTitle').textContent = dict[lang].evs;
+      document.getElementById('gameLevel').textContent = dict[lang][level];
+      document.getElementById('next').onclick = nextQuestion;
+      document.getElementById('next').textContent = dict[lang].next;
+      renderQuestion();
+      quiz.scrollIntoView({behavior: 'smooth', block: 'start'});
+    } catch (error) {
+      console.error('ARG Play Now navigation failed for ' + subjectKey + ':', error);
+      home.style.display = 'block';
+      quiz.classList.remove('show');
+      math.classList.remove('show');
+      english.classList.remove('show');
+      alert('This game could not open. Please check the browser Console for the error.');
     }
-    if (subjectKey === 'english') {
-      english.classList.add('show');
-      document.getElementById('englishMenu').style.display = 'block';
-      document.getElementById('engCountRound').classList.remove('show');
-      subject = 'english';
-      renderEnglishMenu();
-      english.scrollIntoView({behavior:'smooth', block:'start'});
-      return;
-    }
-    subject = 'evs';
-    const level = document.getElementById('level').value || 'easy';
-    round = [...banks.evs[level]];
-    idx = 0;
-    quiz.classList.add('show');
-    document.getElementById('gameTitle').textContent = dict[lang].evs;
-    document.getElementById('gameLevel').textContent = dict[lang][level];
-    document.getElementById('next').onclick = nextQuestion;
-    document.getElementById('next').textContent = dict[lang].next;
-    renderQuestion();
-    quiz.scrollIntoView({behavior:'smooth', block:'start'});
   }
   window.argLaunchSubject = showSubject;
-  document.querySelectorAll('.subject-instructions button.go').forEach((button, index) => {
-    const key = ['math','english','evs'][index];
-    button.removeAttribute('onclick');
+  document.querySelectorAll('.subject-instructions button.go').forEach(function (button, index) {
+    const key = ['math', 'english', 'evs'][index];
     button.type = 'button';
-    button.addEventListener('click', function (event) {
+    button.removeAttribute('onclick');
+    button.onclick = function (event) {
       event.preventDefault();
-      event.stopPropagation();
-      try { showSubject(key); }
-      catch (error) {
-        console.error('ARG Play Now error:', error);
-        alert('The game could not open. Please refresh the page and try again.');
-      }
-    }, true);
+      showSubject(key);
+    };
   });
+  console.info('ARG navigation: wired ' + document.querySelectorAll('.subject-instructions button.go').length + ' Play Now buttons.');
 })();
 </script>
 
