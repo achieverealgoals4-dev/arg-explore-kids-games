@@ -1325,6 +1325,69 @@ nextMathSkillRound = function() {
 .home-logo-button img{width:28px;height:28px;object-fit:contain;background:#fff;border-radius:6px;padding:1px;flex:0 0 28px}
 .home-logo-button span{display:inline-block}
 
+
+
+/* Requested home-page layout: each world card has two side-by-side columns */
+#home .home-subjects{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#home .home-subjects .subject{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:1fr!important;
+  align-items:stretch!important;
+  height:auto!important;
+  min-height:270px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:2px solid var(--world-border,#198a4b)!important;
+  border-radius:22px!important;
+  background:#fff!important;
+  color:#17324d!important;
+  box-shadow:0 8px 20px #17324d12!important;
+}
+#home .home-subjects .subject-learning{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;height:auto!important;min-height:270px!important;
+  flex:none!important;padding:16px 12px!important;
+  background:#fff!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+}
+#home .home-subjects .subject-instructions{
+  grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:auto!important;min-height:270px!important;
+  flex:none!important;padding:18px 14px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:space-between!important;
+  gap:12px!important;
+  background:var(--world-tint,#e4f3df)!important;
+}
+#home .home-subjects .subject.math{--world-border:#279b4a;--world-tint:#dcf6cf}
+#home .home-subjects .subject.eng{--world-border:#8746d6;--world-tint:#eee2ff}
+#home .home-subjects .subject.evs{--world-border:#ed861e;--world-tint:#ffe3bd}
+#home .home-subjects .subject.tamil{--world-border:#e84b98;--world-tint:#ffe0ef}
+#home .home-subjects .subject-instructions p{color:#17324d!important}
+#home .home-subjects .subject-instructions .go{align-self:flex-start!important;margin-top:8px!important}
+#home .home-subjects .subject-learning .learning-art,
+#home .home-subjects .subject-learning .evs-photo-row{width:100%!important;min-height:125px!important;height:auto!important;flex:none!important}
+#home .home-subjects .subject-title{justify-content:center!important;text-align:center!important}
+#home .home-subjects .subject-title h3{font-size:clamp(18px,2vw,24px)!important;text-align:center!important}
+@media(max-width:760px){
+  #home .home-subjects{grid-template-columns:1fr!important;gap:12px!important}
+  #home .home-subjects .subject{min-height:225px!important;grid-template-columns:1fr 1fr!important}
+  #home .home-subjects .subject-learning,
+  #home .home-subjects .subject-instructions{min-height:225px!important;padding:12px 9px!important}
+  #home .home-subjects .subject-learning .learning-art,
+  #home .home-subjects .subject-learning .evs-photo-row{min-height:95px!important}
+  #home .home-subjects .evs-photo-row{gap:5px!important}
+  #home .home-subjects .evs-photo-row img{width:42px!important;height:42px!important}
+  #home .home-subjects .subject-instructions p{font-size:14px!important}
+  #home .home-subjects .subject-instructions .instruction-copy{font-size:12px!important;line-height:1.35!important}
+  #home .home-subjects .subject-instructions .go{width:116px!important;min-width:116px!important;max-width:116px!important;height:40px!important;min-height:40px!important;font-size:13px!important}
+}
 </style>
 
 
