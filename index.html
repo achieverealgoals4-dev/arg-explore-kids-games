@@ -735,6 +735,7 @@
     <strong>Math World · Object Counting</strong>
     <span id="mathStars">⭐ 0</span>
   </div>
+  <div id="mathAgeLevel" aria-live="polite" style="display:table;margin:0 auto 12px;padding:8px 18px;border-radius:999px;background:#fff;color:#075b2b;border:2px solid #16843b;font-weight:900">Age 4 · Easy</div>
   <div id="mathMenu">
     <p class="plain-note">Look at the real objects. Tap them one by one, count aloud, then choose the number.</p>
     <h3 class="stage-title">Stage 1 · Count 1–5 objects</h3><div class="game-list" id="stageOne"></div>
@@ -801,6 +802,13 @@ function makeCountingQuestions(gameNo){
   return quantities.map((qty,i)=>({qty,photo:objectPhotos[(gameNo*3+i*2)%objectPhotos.length]}));
 }
 function renderMathMenu(){
+  const ageLevel = document.getElementById('mathAgeLevel');
+  if (ageLevel) {
+    const age = document.getElementById('age')?.value || '4';
+    const levelKey = document.getElementById('level')?.value || 'easy';
+    const levelLabel = ({easy:'Easy',medium:'Medium',hard:'Hard'})[levelKey] || 'Easy';
+    ageLevel.textContent = 'Age ' + age + ' · ' + levelLabel;
+  }
   const groups=[['stageOne',1,5],['stageTwo',6,10],['stageThree',11,20]];
   groups.forEach(([id,start,end])=>{
     const el=document.getElementById(id); el.innerHTML='';
